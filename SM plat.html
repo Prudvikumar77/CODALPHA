@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini Social Media App</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+        body{
+            background:#f0f2f5;
+            padding:20px;
+        }
+        .container{
+            max-width:800px;
+            margin:auto;
+        }
+        .profile,
+        .create-post,
+        .post{
+            background:white;
+            padding:20px;
+            margin-bottom:20px;
+            border-radius:10px;
+            box-shadow:0 2px 8px rgba(0,0,0,0.2);
+        }
+        h2{
+            margin-bottom:15px;
+        }
+        input,
+        textarea{
+            width:100%;
+            padding:10px;
+            margin:10px 0;
+            border:1px solid #ccc;
+            border-radius:5px;
+        }
+        button{
+            padding:10px 20px;
+            background:#1877f2;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+        button:hover{
+            background:#145dbf;
+        }
+        .comment{
+            background:#eee;
+            padding:10px;
+            margin-top:10px;
+            border-radius:5px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="profile">
+        <h2>User Profile</h2>
+        <input
+        type="text"
+        id="username"
+        placeholder="Enter Username">
+        <button onclick="followUser()">
+            Follow
+        </button>
+        <p id="followers">
+            Followers: 0
+        </p>
+    </div>
+    <div class="create-post">
+        <h2>Create Post</h2>
+        <textarea
+        id="postContent"
+        placeholder="What's on your mind?">
+        </textarea>
+        <button onclick="createPost()">
+            Post
+        </button>
+    </div>
+    <div id="posts"></div>
+</div>
+<script>
+let followerCount = 0;
+function followUser(){
+  followerCount++;
+    document.getElementById("followers").innerHTML =
+    "Followers: " + followerCount;
+}
+function createPost(){
+    let username =
+    document.getElementById("username").value;
+    let content =
+    document.getElementById("postContent").value;
+    if(username == "" || content == ""){
+        alert("Please fill all fields");
+        return;
+    }
+    let post =
+    document.createElement("div");
+    post.className = "post";
+    post.innerHTML = `
+        <h3>${username}</h3>
+        <p>${content}</p>
+        <br>
+        <button onclick="likePost(this)">
+            ❤️ Like (<span>0</span>)
+        </button>
+        <br><br>
+        <input
+        type="text"
+        placeholder="Write a comment">
+        <button onclick="addComment(this)">
+            Comment
+        </button>
+        <div class="comments"></div>
+    `;
+    document.getElementById("posts")
+    .prepend(post);
+    document.getElementById("postContent").value = "";
+}
+function likePost(button){
+    let count =
+    button.querySelector("span");
+    count.innerHTML =
+    parseInt(count.innerHTML) + 1;
+}
+function addComment(button){
+    let input =
+    button.previousElementSibling;
+    let text =
+    input.value;
+    if(text == "")
+        return;
+    let comments =
+    button.nextElementSibling;
+    let comment =
+    document.createElement("div");
+    comment.className = "comment";
+    comment.innerHTML = text;
+    comments.appendChild(comment);
+    input.value = "";
+}
+</script>
+</body>
+</html>

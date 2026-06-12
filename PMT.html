@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Project Management Tool</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+body{
+    background:#f0f2f5;
+    padding:20px;
+}
+h1{
+    text-align:center;
+    margin-bottom:20px;
+}
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+.board{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.2);
+}
+input,
+textarea{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+}
+button{
+    background:#1877f2;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    cursor:pointer;
+    border-radius:5px;
+}
+button:hover{
+    background:#145dbf;
+}
+.task{
+    background:#f8f8f8;
+    padding:15px;
+    margin-top:15px;
+    border-radius:10px;
+}
+.comment{
+    background:#e8e8e8;
+    padding:8px;
+    margin-top:8px;
+    border-radius:5px;
+}
+</style>
+</head>
+<body>
+<h1>Project Management Tool</h1>
+<div class="container">
+<div class="board">
+<h2>Create Group Project</h2>
+<input
+type="text"
+id="projectName"
+placeholder="Project Name">
+<input
+type="text"
+id="taskTitle"
+placeholder="Task Title">
+<input
+type="text"
+id="assignedUser"
+placeholder="Assign To">
+<button onclick="createTask()">
+Create Task
+</button>
+<div id="tasks"></div>
+</div>
+</div>
+<script>
+function createTask(){
+    let project =
+    document.getElementById("projectName").value;
+    let title =
+    document.getElementById("taskTitle").value;
+    let user =
+    document.getElementById("assignedUser").value;
+    if(project=="" || title=="" || user==""){
+        alert("Fill all fields");
+        return;
+    }
+    let task =
+    document.createElement("div");
+    task.className="task";
+    task.innerHTML=`
+    <h3>${project}</h3>
+    <p><b>Task:</b> ${title}</p>
+   <p><b>Assigned To:</b> ${user}</p>
+    <button onclick="completeTask(this)">
+    Mark Complete
+    </button>
+    <br><br>
+    <input
+    type="text"
+    placeholder="Write Comment">
+    <button onclick="addComment(this)">
+    Comment
+    </button>
+    <div class="comments"></div>
+    `;
+    document.getElementById("tasks")
+    .prepend(task);
+}
+function completeTask(button){
+    button.parentElement.style.background =
+    "#d4edda";
+    button.innerHTML =
+    "Completed";
+}
+function addComment(button){
+    let input =
+    button.previousElementSibling;
+    let text =
+    input.value;
+    if(text=="")
+        return;
+    let comments =
+    button.nextElementSibling;
+    let comment =
+    document.createElement("div");
+    comment.className =
+    "comment";
+    comment.innerHTML =
+    text;
+    comments.appendChild(comment);
+    input.value="";
+}
+</script>
+</body>
+</html>
